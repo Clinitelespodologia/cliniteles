@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliniteles Podologia - Cuidados Especializados para seus Pés</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .medical-gradient { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">🦶 Cliniteles Podologia</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Início</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Serviços</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Sobre</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contato</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openAppointment()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        📅 Agendar Consulta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6">Cuidados Especializados para seus Pés</h2>
+            <p class="text-xl mb-8 opacity-90">Tratamentos profissionais com tecnologia avançada e atendimento humanizado</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('services')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Ver Serviços
+                </button>
+                <button onclick="openAppointment()" class="bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-900 transition-colors">
+                    Agendar Agora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Catalog Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600">Catálogo completo de tratamentos podológicos especializados</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('tratamentos-gerais')">
+                    <div class="text-4xl mb-4">🩺</div>
+                    <h3 class="text-2xl font-bold mb-2">Tratamentos Gerais</h3>
+                    <p class="opacity-90 mb-4">Cuidados básicos e preventivos para saúde dos pés</p>
+                    <div class="text-sm opacity-75">8 procedimentos disponíveis</div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('unhas')">
+                    <div class="text-4xl mb-4">💅</div>
+                    <h3 class="text-2xl font-bold mb-2">Tratamento de Unhas</h3>
+                    <p class="opacity-90 mb-4">Especialização em unhas encravadas e micoses</p>
+                    <div class="text-sm opacity-75">6 procedimentos disponíveis</div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gradient-to-br from-purple-500 to-indigo-500 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('calosidades')">
+                    <div class="text-4xl mb-4">🦶</div>
+                    <h3 class="text-2xl font-bold mb-2">Calosidades e Calos</h3>
+                    <p class="opacity-90 mb-4">Remoção e tratamento de calosidades</p>
+                    <div class="text-sm opacity-75">5 procedimentos disponíveis</div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('diabeticos')">
+                    <div class="text-4xl mb-4">🩸</div>
+                    <h3 class="text-2xl font-bold mb-2">Pé Diabético</h3>
+                    <p class="opacity-90 mb-4">Cuidados especializados para diabéticos</p>
+                    <div class="text-sm opacity-75">7 procedimentos disponíveis</div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('orteses')">
+                    <div class="text-4xl mb-4">👟</div>
+                    <h3 class="text-2xl font-bold mb-2">Órteses e Palmilhas</h3>
+                    <p class="opacity-90 mb-4">Confecção de palmilhas personalizadas</p>
+                    <div class="text-sm opacity-75">4 procedimentos disponíveis</div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-gradient-to-br from-yellow-500 to-orange-400 rounded-xl p-8 text-white card-hover cursor-pointer" onclick="showServiceDetails('esteticos')">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-2xl font-bold mb-2">Tratamentos Estéticos</h3>
+                    <p class="opacity-90 mb-4">Cuidados estéticos e bem-estar dos pés</p>
+                    <div class="text-sm opacity-75">6 procedimentos disponíveis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details Section -->
+    <section id="service-details" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Procedimentos Disponíveis</h2>
+                <p class="text-xl text-gray-600">Conheça nossos tratamentos especializados</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="filterServices('todos')" class="filter-btn bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors">
+                    Todos
+                </button>
+                <button onclick="filterServices('tratamentos-gerais')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Gerais
+                </button>
+                <button onclick="filterServices('unhas')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Unhas
+                </button>
+                <button onclick="filterServices('diabeticos')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">
+                    Diabéticos
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Services will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Sobre a Cliniteles</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Com mais de 15 anos de experiência, a Cliniteles Podologia é referência em cuidados especializados dos pés. 
+                        Nossa equipe de profissionais qualificados utiliza as mais modernas técnicas e equipamentos para garantir 
+                        o melhor tratamento para nossos pacientes.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">✅</span>
+                            <span class="text-lg">Profissionais certificados e especializados</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🏥</span>
+                            <span class="text-lg">Ambiente clínico moderno e higienizado</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🔬</span>
+                            <span class="text-lg">Tecnologia avançada em tratamentos</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">❤️</span>
+                            <span class="text-lg">Atendimento humanizado e personalizado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="medical-gradient p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Horários de Funcionamento</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="font-medium">Segunda a Sexta:</span>
+                            <span>8:00 - 18:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">Sábado:</span>
+                            <span>8:00 - 14:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">Domingo:</span>
+                            <span>Fechado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-blue-100 rounded-lg">
+                        <h4 class="font-bold text-blue-800 mb-2">🚨 Emergências</h4>
+                        <p class="text-blue-700 text-sm">Para casos urgentes, entre em contato pelo WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Entre em Contato</h2>
+                <p class="text-xl text-gray-600">Agende sua consulta ou tire suas dúvidas</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Informações de Contato</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📞</span>
+                            <span class="text-lg">(11) 3456-7890</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📱</span>
+                            <span class="text-lg">(11) 99876-5432</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📧</span>
+                            <span class="text-lg">contato@clinitelespodologia.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📍</span>
+                            <span class="text-lg">Rua das Flores, 123 - Centro, São Paulo - SP</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold text-gray-900 mb-4">Convênios Aceitos</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <span class="text-blue-600 font-semibold">Unimed</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <span class="text-blue-600 font-semibold">Bradesco Saúde</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <span class="text-blue-600 font-semibold">SulAmérica</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <span class="text-blue-600 font-semibold">Particular</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Formulário de Contato - Demo</h3>
+                    <p class="text-sm text-gray-600 mb-4">Este é um formulário demonstrativo</p>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Seu nome completo" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <input type="tel" placeholder="Seu telefone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>Selecione o serviço de interesse</option>
+                            <option>Consulta Geral</option>
+                            <option>Tratamento de Unhas</option>
+                            <option>Pé Diabético</option>
+                            <option>Palmilhas Personalizadas</option>
+                            <option>Outro</option>
+                        </select>
+                        <textarea placeholder="Descreva seu problema ou dúvida" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        <button type="button" onclick="showDemo()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4">🦶 Cliniteles Podologia</h3>
+                <p class="text-gray-400 mb-6">Cuidando da saúde dos seus pés com excelência</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <span class="text-gray-400">CRP: 12345-SP</span>
+                    <span class="text-gray-400">CNPJ: 12.345.678/0001-90</span>
+                </div>
+                <div class="flex justify-center space-x-6">
+                    <span class="text-gray-400">© 2024 Cliniteles Podologia. Todos os direitos reservados.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Appointment Modal -->
+    <div id="appointment-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Agendar Consulta - Demo</h3>
+                    <button onclick="closeAppointment()" class="text-gray-500 hover:text-gray-700">✕</button>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">Este é um sistema demonstrativo de agendamento</p>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Nome completo" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="tel" placeholder="Telefone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Selecione o serviço</option>
+                        <option>Consulta Geral - R$ 80,00</option>
+                        <option>Tratamento de Unha Encravada - R$ 120,00</option>
+                        <option>Remoção de Calosidades - R$ 100,00</option>
+                        <option>Avaliação Pé Diabético - R$ 150,00</option>
+                    </select>
+                    <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Selecione o horário</option>
+                        <option>08:00</option>
+                        <option>09:00</option>
+                        <option>10:00</option>
+                        <option>14:00</option>
+                        <option>15:00</option>
+                        <option>16:00</option>
+                    </select>
+                    <button type="button" onclick="confirmAppointment()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        Confirmar Agendamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample services data
+        const services = [
+            { id: 1, name: 'Consulta Podológica Geral', price: 80.00, category: 'tratamentos-gerais', duration: '45 min', description: 'Avaliação completa dos pés e diagnóstico' },
+            { id: 2, name: 'Corte de Unhas Especializado', price: 60.00, category: 'tratamentos-gerais', duration: '30 min', description: 'Corte técnico e cuidados preventivos' },
+            { id: 3, name: 'Tratamento Unha Encravada', price: 120.00, category: 'unhas', duration: '60 min', description: 'Remoção e tratamento de unhas encravadas' },
+            { id: 4, name: 'Tratamento de Micose', price: 100.00, category: 'unhas', duration: '45 min', description: 'Tratamento especializado para micoses' },
+            { id: 5, name: 'Remoção de Calosidades', price: 90.00, category: 'calosidades', duration: '40 min', description: 'Remoção segura de calos e calosidades' },
+            { id: 6, name: 'Avaliação Pé Diabético', price: 150.00, category: 'diabeticos', duration: '60 min', description: 'Avaliação especializada para diabéticos' },
+            { id: 7, name: 'Confecção de Palmilhas', price: 200.00, category: 'orteses', duration: '90 min', description: 'Palmilhas personalizadas sob medida' },
+            { id: 8, name: 'Hidratação Profissional', price: 70.00, category: 'esteticos', duration: '30 min', description: 'Hidratação profunda dos pés' }
+        ];
+
+        let currentServiceFilter = 'todos';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayServices();
+        });
+
+        // Display services
+        function displayServices() {
+            const grid = document.getElementById('services-grid');
+            const filteredServices = currentServiceFilter === 'todos' ? services : services.filter(s => s.category === currentServiceFilter);
+            
+            grid.innerHTML = filteredServices.map(service => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">${service.name}</h3>
+                            <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">${service.duration}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${service.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">R$ ${service.price.toFixed(2).replace('.', ',')}</span>
+                            <button onclick="scheduleService(${service.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Agendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter services
+        function filterServices(category) {
+            currentServiceFilter = category;
+            displayServices();
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Show service details
+        function showServiceDetails(category) {
+            currentServiceFilter = category;
+            displayServices();
+            scrollToSection('service-details');
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            const categoryMap = {
+                'tratamentos-gerais': 'Gerais',
+                'unhas': 'Unhas',
+                'diabeticos': 'Diabéticos'
+            };
+            
+            const targetBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => 
+                btn.textContent.includes(categoryMap[category] || category)
+            );
+            if (targetBtn) {
+                targetBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                targetBtn.classList.add('bg-blue-600', 'text-white');
+            }
+        }
+
+        // Schedule service
+        function scheduleService(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            openAppointment();
+            showNotification(`Agendando: ${service.name}`);
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Show demo message
+        function showDemo() {
+            alert('Este é um formulário demonstrativo. Em um site real, a mensagem seria enviada para a clínica.');
+        }
+
+        // Appointment modal functions
+        function openAppointment() {
+            document.getElementById('appointment-modal').classList.remove('hidden');
+        }
+
+        function closeAppointment() {
+            document.getElementById('appointment-modal').classList.add('hidden');
+        }
+
+        function confirmAppointment() {
+            alert('Agendamento confirmado! Em um sistema real, você receberia uma confirmação por SMS/email.');
+            closeAppointment();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fc54ccf3defbd2',t:'MTc1Nzk4MzQyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
